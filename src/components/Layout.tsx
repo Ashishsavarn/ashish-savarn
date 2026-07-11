@@ -2,7 +2,8 @@ import { ReactNode } from "react";
 import BackToTop from "./BackToTop";
 import Footer from "./Footer";
 import SkipLink from "./SkipLink";
-import { useAnimatedBackground } from "@/hooks/useAnimatedBackground";
+import useAnimatedBackground from "@/hooks/useAnimatedBackground";
+import Navbar from "./layout/Navbar";
 
 interface LayoutProps {
   children: ReactNode;
@@ -15,7 +16,10 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-background snap-y snap-mandatory overflow-y-scroll">
       <SkipLink />
-      <main id="main-content">{children}</main>
+      <Navbar />
+      <main id="main-content" className="pt-20">
+        {children}
+      </main>
       <Footer />
       <BackToTop />
     </div>
